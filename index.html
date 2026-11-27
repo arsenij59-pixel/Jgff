@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Профессиональная автомойка и детейлинг 24/7. Трёхфазная мойка, химчистка салона, полировка и керамика." />
+  <title>AQUA•DETAIL — Профессиональная автомойка и детейлинг 24/7</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">AQUA<span>•</span>DETAIL</a>
+      <nav class="nav-links">
+        <a href="#services">Услуги и цены</a>
+        <a href="#calc">Калькулятор</a>
+        <a href="#gallery">До / После</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="nav-right">
+        <div class="phone-box">
+          <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+          <small>Работаем 24/7 · ул. Автозаводская, 12</small>
+        </div>
+        <button class="btn" onclick="openModal('Онлайн-запись')">Записаться</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Первый экран -->
+  <section class="hero">
+    <div class="container">
+      <div class="badge-rating">⭐ <strong>4.9</strong> на Яндекс.Картах · 850+ отзывов</div>
+      <h1>Профессиональная мойка авто за 30 минут</h1>
+      <p>Бережная трёхфазная мойка, химчистка салона и детейлинг. Безопасная автохимия Koch Chemie и уютная комната ожидания с кофе.</p>
+      <div class="hero-actions">
+        <button class="btn" onclick="openModal('Запись на мойку')">Записаться онлайн</button>
+        <a href="#calc" class="btn btn-outline">Рассчитать стоимость</a>
+      </div>
+      <div class="hero-stats">
+        <div>⏱ <strong>30 минут</strong> — комплексная мойка</div>
+        <div>🛡️ <strong>Гарантия</strong> — без разводов и царапин</div>
+        <div>☕ <strong>Комфорт</strong> — Wi-Fi и зерновой кофе</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Преимущества -->
+  <section>
+    <div class="container">
+      <div class="sec-label">Почему мы</div>
+      <h2 class="sec-title">Чистота до последней капли</h2>
+      <div class="grid-4">
+        <div class="card">
+          <div class="icon-box">🧴</div>
+          <h3>Безопасная химия</h3>
+          <p class="muted-text">Используем сертифицированные составы Koch Chemie, безопасные для хрома и плёнки.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🧽</div>
+          <h3>Опытные мастера</h3>
+          <p class="muted-text">Отдельные микрофибры для кузова, дисков и салона. Никаких царапин на лаке.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">☕</div>
+          <h3>Зона ожидания</h3>
+          <p class="muted-text">Панорамное окно в бокс, бесплатный кофе, быстрый Wi-Fi и зарядки для телефонов.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🕒</div>
+          <h3>Работаем 24/7</h3>
+          <p class="muted-text">Приезжайте днём или ночью без очередей по предварительной онлайн-записи.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Услуги и цены -->
+  <section id="services">
+    <div class="container">
+      <div class="sec-label">Прайс-лист</div>
+      <h2 class="sec-title">Услуги и актуальные цены</h2>
+      <p class="sec-sub">Честные цены для седанов. Выберите категорию или рассчитайте точную стоимость в калькуляторе ниже.</p>
+
+      <div class="tabs">
+        <button class="tab active" onclick="filterServices('all', this)">Все услуги</button>
+        <button class="tab" onclick="filterServices('wash', this)">Мойка кузова</button>
+        <button class="tab" onclick="filterServices('interior', this)">Химчистка</button>
+        <button class="tab" onclick="filterServices('detail', this)">Полировка</button>
+      </div>
+
+      <div class="grid-3" id="servicesGrid">
+        <div class="card service-card" data-cat="wash">
+          <div>
+            <h3>Экспресс-мойка</h3>
+            <p class="muted-text">Бесконтактная пена, сбив грязи под высоким давлением, мойка ковриков и порогов.</p>
+          </div>
+          <div>
+            <div class="service-meta"><span>⏱ ~20 мин</span><span>Кузов + ковры</span></div>
+            <div class="price-row">
+              <span class="price">от 600 ₽</span>
+              <button class="btn btn-outline" onclick="openModal('Экспресс-мойка')">Выбрать</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card service-card" data-cat="wash">
+          <div>
+            <h3>Комплекс 3 фазы</h3>
+            <p class="muted-text">Двухфазная мойка кузова, консервация воском, пылесос салона и багажника, стёкла.</p>
+          </div>
+          <div>
+            <div class="service-meta"><span>⏱ ~40 мин</span><span>Хит продаж</span></div>
+            <div class="price-row">
+              <span class="price">от 1 400 ₽</span>
+              <button class="btn" onclick="openModal('Комплекс 3 фазы')">Выбрать</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card service-card" data-cat="interior">
+          <div>
+            <h3>Химчистка салона</h3>
+            <p class="muted-text">Глубокая очистка сидений, потолка, пола, дверных карт и озонация от запахов.</p>
+          </div>
+          <div>
+            <div class="service-meta"><span>⏱ 4–6 часов</span><span>Полный разбор</span></div>
+            <div class="price-row">
+              <span class="price">от 6 500 ₽</span>
+              <button class="btn btn-outline" onclick="openModal('Химчистка салона')">Выбрать</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card service-card" data-cat="detail">
+          <div>
+            <h3>Полировка + Керамика</h3>
+            <p class="muted-text">Восстановление блеска лака, удаление паутинки и нанесение защитного слоя на 12 мес.</p>
+          </div>
+          <div>
+            <div class="service-meta"><span>⏱ 1 день</span><span>Гидрофоб 12 мес</span></div>
+            <div class="price-row">
+              <span class="price">от 14 000 ₽</span>
+              <button class="btn btn-outline" onclick="openModal('Полировка + Керамика')">Выбрать</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Калькулятор -->
+  <section id="calc">
+    <div class="container">
+      <div class="sec-label">Интерактивный расчёт</div>
+      <h2 class="sec-title">Калькулятор стоимости</h2>
+      <div class="calc-box">
+        <div>
+          <strong>1. Выберите тип кузова:</strong>
+          <div class="car-types">
+            <button class="car-btn active" onclick="setCar(1, 'Седан / Хэтчбек', this)">Седан</button>
+            <button class="car-btn" onclick="setCar(1.2, 'Кроссовер', this)">Кроссовер (+20%)</button>
+            <button class="car-btn" onclick="setCar(1.4, 'Внедорожник / Минивэн', this)">Джип (+40%)</button>
+          </div>
+
+          <strong>2. Отметьте нужные услуги:</strong>
+          <div class="check-list">
+            <label class="check-item">
+              <span><input type="checkbox" class="srv-chk" value="1400" checked onchange="calcTotal()"> Комплексная мойка (3 фазы)</span>
+              <strong>1 400 ₽</strong>
+            </label>
+            <label class="check-item">
+              <span><input type="checkbox" class="srv-chk" value="500" onchange="calcTotal()"> Антидождь на лобовое стекло</span>
+              <strong>500 ₽</strong>
+            </label>
+            <label class="check-item">
+              <span><input type="checkbox" class="srv-chk" value="700" onchange="calcTotal()"> Очистка дисков от битума и налёта</span>
+              <strong>700 ₽</strong>
+            </label>
+            <label class="check-item">
+              <span><input type="checkbox" class="srv-chk" value="900" onchange="calcTotal()"> Уход за кожей кондиционером</span>
+              <strong>900 ₽</strong>
+            </label>
+          </div>
+        </div>
+
+        <div class="calc-summary">
+          <div>
+            <p class="muted">Выбранный автомобиль:</p>
+            <h3 id="carLabel" class="car-label">Седан / Хэтчбек</h3>
+            <p class="muted">Итоговая стоимость:</p>
+            <div id="totalPrice" class="total-price">1 400 ₽</div>
+            <p class="muted small-note">Оплата после проверки качества работы.</p>
+          </div>
+          <button class="btn full-btn" onclick="bookCalculated()">Записаться по этой цене</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- До / После -->
+  <section id="gallery">
+    <div class="container">
+      <div class="sec-label">Результат работы</div>
+      <h2 class="sec-title">Сравните «До» и «После»</h2>
+      <p class="sec-sub">Потяните ползунок влево или вправо, чтобы оценить качество очистки и блеск кузова.</p>
+
+      <div class="ba-wrap">
+        <img src="https://unsplash.com" alt="Чистый автомобиль" />
+        <div class="ba-after" id="baAfter">
+          <img src="https://unsplash.com" class="dirty-filter" alt="До мойки" />
+        </div>
+        <span class="ba-tag tag-left">ДО</span>
+        <span class="ba-tag tag-right">ПОСЛЕ</span>
+        <input type="range" min="0" max="100" value="50" class="ba-slider" oninput="updateSlider(this.value)" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Отзывы -->
+  <section id="reviews">
+    <div class="container">
+      <div class="sec-label">Отзывы клиентов</div>
+      <h2 class="sec-title">Что говорят автовладельцы</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>«Заехал ночью после трассы — отмыли мошек и битум идеально. Пока ждал, выпил отличный капучино. Теперь моюсь только здесь».</p>
+          <p class="review-author">Артём К. · <span>Яндекс.Карты</span></p>
+        </div>
+        <div class="card">
